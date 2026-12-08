@@ -505,6 +505,39 @@
       color: var(--ink-muted);
     }
 
+    .wish-toast-verse {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .wish-toast-verse-ref {
+      margin: 0 0 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-champagne);
+    }
+
+    .wish-toast-verse-zh {
+      margin: 0 0 3px;
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--gold-ivory);
+      opacity: 0.92;
+    }
+
+    .wish-toast-verse-en {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
     /* Bottom Control Dock */
     #bottom-dock {
       position: fixed;
@@ -706,8 +739,43 @@
       font-size: 13.5px;
       line-height: 1.65;
       color: var(--ink-muted);
-      margin: 0 0 22px;
+      margin: 0 0 18px;
       text-align: left;
+    }
+
+    .letter-verse {
+      padding: 12px 14px;
+      margin: 0 0 20px;
+      border-left: 2px solid var(--gold-pure);
+      background: rgba(212, 175, 55, 0.06);
+      border-radius: 0 10px 10px 0;
+      text-align: left;
+    }
+
+    .letter-verse-ref {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-champagne);
+      margin: 0 0 6px;
+    }
+
+    .letter-verse-zh {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--gold-ivory);
+      margin: 0 0 5px;
+    }
+
+    .letter-verse-en {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin: 0;
     }
 
     .letter-signature {
@@ -881,6 +949,11 @@
       </div>
       <p class="wish-toast-zh" id="wish-toast-zh"></p>
       <p class="wish-toast-en" id="wish-toast-en"></p>
+      <div class="wish-toast-verse">
+        <p class="wish-toast-verse-ref" id="wish-toast-verse-ref"></p>
+        <p class="wish-toast-verse-zh" id="wish-toast-verse-zh"></p>
+        <p class="wish-toast-verse-en" id="wish-toast-verse-en"></p>
+      </div>
     </aside>
 
     <!-- Bottom Stage & Letter Dock -->
@@ -915,6 +988,11 @@
         <p class="letter-body-en">
           May the golden starlight of this winter night gather into peace, warmth, and radiant joy around you. Wishing you a serene Christmas and a luminous 2027 filled with grace and wonder.
         </p>
+        <div class="letter-verse">
+          <p class="letter-verse-ref">✦ 路加福音 2:10–14 · Luke 2:10–14</p>
+          <p class="letter-verse-zh">「我報給你們大喜的信息，是關乎萬民的……在至高之處榮耀歸與神！在地上平安歸與他所喜悅的人！」</p>
+          <p class="letter-verse-en">“I bring you good news that will cause great joy for all the people... Glory to God in the highest heaven, and on earth peace to those on whom his favor rests.”</p>
+        </div>
         <div class="letter-signature">
           <p class="sig-label">Warmest Wishes,</p>
           <p class="sig-name">TOM 志霖</p>
@@ -1424,6 +1502,9 @@
           title: '星光平安 · Starlight of Peace',
           zh: '願冬夜裡每一縷微光，都溫柔守護你與所愛之人。',
           en: 'May quiet starlight guard your nights with warmth and peace.',
+          verseRef: '約翰福音 14:27 · John 14:27',
+          verseZh: '「我留下平安給你們；我將我的平安賜給你們。」',
+          verseEn: '“Peace I leave with you; my peace I give you.”',
           pos: [0.68, 1.12, 0.48]
         },
         {
@@ -1431,6 +1512,9 @@
           title: '流金豐盛 · Golden Abundance',
           zh: '願歲末的每一份耕耘，都在來年綻放為璀璨收穫。',
           en: 'May every seed you planted bloom into golden abundance.',
+          verseRef: '約翰福音 10:10 · John 10:10',
+          verseZh: '「我來了，是要叫人得生命，並且得的更豐盛。」',
+          verseEn: '“I have come that they may have life, and have it to the full.”',
           pos: [-0.88, 0.50, 0.64]
         },
         {
@@ -1438,6 +1522,9 @@
           title: '靈感璀璨 · Spark of Wonder',
           zh: '願新的一年眼裡有光、心中有火，總能遇見驚喜與美好。',
           en: 'May wonder and luminous inspiration find you at every turn.',
+          verseRef: '以賽亞書 60:1 · Isaiah 60:1',
+          verseZh: '「興起，發光！因為你的光已經來到，耶和華的榮耀發現照耀你。」',
+          verseEn: '“Arise, shine, for your light has come, and the glory of the Lord rises upon you.”',
           pos: [0.24, 0.04, 1.16]
         },
         {
@@ -1445,6 +1532,9 @@
           title: '溫暖相伴 · Cherished Bonds',
           zh: '願歡笑常伴左右，無論相距多遠，心意始終暖如初雪晴陽。',
           en: 'May laughter and kindred warmth stay close through every season.',
+          verseRef: '哥林多前書 16:14 · 1 Corinthians 16:14',
+          verseZh: '「凡你們所做的，都要憑愛心而做。」',
+          verseEn: '“Do everything in love.”',
           pos: [-1.02, -0.58, -0.54]
         },
         {
@@ -1452,6 +1542,9 @@
           title: '新歲輝煌 · A Luminous 2027',
           zh: '願你的 2027 如流金星河般耀眼舒展，平安順遂、自在發光。',
           en: 'Here’s to a radiant 2027 — bold in spirit, serene at heart.',
+          verseRef: '耶利米書 29:11 · Jeremiah 29:11',
+          verseZh: '「我知道我向你們所懷的意念是賜平安的意念，不是降災禍的意念，要叫你們末後有指望。」',
+          verseEn: '“For I know the plans I have for you, plans to prosper you and not to harm you, plans to give you hope and a future.”',
           pos: [1.08, -1.16, 0.56]
         }
       ];
@@ -2140,9 +2233,12 @@
       const wishCounter     = document.getElementById('wish-counter');
       const wishCounterText = document.getElementById('wish-counter-text');
       const wishToast       = document.getElementById('wish-toast');
-      const wishToastTitle  = document.getElementById('wish-toast-title');
-      const wishToastZh     = document.getElementById('wish-toast-zh');
-      const wishToastEn     = document.getElementById('wish-toast-en');
+      const wishToastTitle    = document.getElementById('wish-toast-title');
+      const wishToastZh       = document.getElementById('wish-toast-zh');
+      const wishToastEn       = document.getElementById('wish-toast-en');
+      const wishToastVerseRef = document.getElementById('wish-toast-verse-ref');
+      const wishToastVerseZh  = document.getElementById('wish-toast-verse-zh');
+      const wishToastVerseEn  = document.getElementById('wish-toast-verse-en');
       const btnCloseToast   = document.getElementById('btn-close-toast');
       const btnAudioToggle  = document.getElementById('btn-audio-toggle');
       const audioLabel      = document.getElementById('audio-label');
@@ -2188,10 +2284,13 @@
         return btn;
       });
 
-      function showWishToast(title, zh, en) {
+      function showWishToast(title, zh, en, verseRef, verseZh, verseEn) {
         wishToastTitle.textContent = title;
         wishToastZh.textContent = zh;
         wishToastEn.textContent = en;
+        wishToastVerseRef.textContent = verseRef ? `✦ ${verseRef}` : '';
+        wishToastVerseZh.textContent = verseZh || '';
+        wishToastVerseEn.textContent = verseEn || '';
         wishToast.classList.add('visible');
         wishToast.setAttribute('aria-hidden', 'false');
         interactionHint.classList.remove('visible');
@@ -2219,7 +2318,7 @@
         const wz = -orb.pos[0] * sinA + orb.pos[2] * cosA;
 
         spawnFireworkBurst(wx, wy, wz, 78, 0.78);
-        showWishToast(orb.title, orb.zh, orb.en);
+        showWishToast(orb.title, orb.zh, orb.en, orb.verseRef, orb.verseZh, orb.verseEn);
 
         if (!discoveredOrbs.has(idx)) {
           discoveredOrbs.add(idx);
@@ -2477,7 +2576,10 @@
             showWishToast(
               '伯利恆之星 · Crown Starlight',
               '星芒已為你點亮，願每一份祝福都在夜空中燦爛綻放。',
-              'The Crown Star shines bright — may every wish take flight.'
+              'The Crown Star shines bright — may every wish take flight.',
+              '馬太福音 2:9–10 · Matthew 2:9–10',
+              '「在東方所看見的那星，忽然在他們前頭行……他們看見那星，就大大地歡喜。」',
+              '“The star they had seen when it rose went ahead of them... When they saw the star, they were overjoyed.”'
             );
           }
         }
