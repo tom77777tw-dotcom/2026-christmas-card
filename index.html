@@ -915,7 +915,7 @@
 
     <!-- Top-Right Audio Control -->
     <div id="top-controls">
-      <button id="btn-audio-toggle" class="icon-pill-btn" type="button" aria-label="切換八音盒音樂與音效">
+      <button id="btn-audio-toggle" class="icon-pill-btn" type="button" aria-label="切換音樂開關">
         <span class="eq-bars" aria-hidden="true">
           <span class="eq-bar"></span>
           <span class="eq-bar"></span>
@@ -2253,7 +2253,7 @@
       function updateAudioUI() {
         if (!audio.isMuted) {
           btnAudioToggle.classList.add('audio-playing');
-          audioLabel.textContent = '八音盒';
+          audioLabel.textContent = '音樂開關';
         } else {
           btnAudioToggle.classList.remove('audio-playing');
           audioLabel.textContent = audio.hasUnlocked ? '已靜音' : '開啟音效';
