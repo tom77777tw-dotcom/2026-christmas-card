@@ -859,6 +859,264 @@
       border-color: var(--gold-ivory);
     }
 
+    /* Blessings for Tom Guestbook Modal */
+    #guestbook-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(2, 4, 9, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    #guestbook-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #guestbook-card {
+      position: relative;
+      width: min(480px, 100%);
+      max-height: min(86vh, 680px);
+      overflow-y: auto;
+      padding: 28px 24px 24px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
+        var(--glass-card);
+      border: 1px solid var(--border-gold-strong);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 248, 225, 0.18);
+      text-align: center;
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #guestbook-modal.open #guestbook-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .guestbook-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .guestbook-input,
+    .guestbook-textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: rgba(4, 7, 15, 0.75);
+      color: var(--gold-ivory);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .guestbook-textarea {
+      resize: none;
+      min-height: 76px;
+      line-height: 1.55;
+    }
+
+    .guestbook-input::placeholder,
+    .guestbook-textarea::placeholder {
+      color: var(--ink-soft);
+    }
+
+    .guestbook-input:focus,
+    .guestbook-textarea:focus {
+      border-color: var(--gold-champagne);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.16);
+    }
+
+    .guestbook-form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .guestbook-char-count {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .guestbook-char-count.limit {
+      color: var(--gold-champagne);
+    }
+
+    #btn-submit-blessing {
+      height: 34px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold-strong);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(157, 119, 36, 0.22));
+      color: var(--gold-ivory);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.18s ease;
+    }
+
+    #btn-submit-blessing:hover {
+      background: linear-gradient(135deg, rgba(235, 208, 145, 0.36), rgba(212, 175, 55, 0.3));
+      border-color: var(--gold-ivory);
+    }
+
+    .blessing-detail {
+      display: none;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-gold-strong);
+      background: rgba(212, 175, 55, 0.08);
+      text-align: left;
+    }
+
+    .blessing-detail.visible {
+      display: block;
+    }
+
+    .blessing-detail-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 11.5px;
+      color: var(--gold-champagne);
+    }
+
+    .blessing-detail-text {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--gold-ivory);
+      word-break: break-word;
+    }
+
+    .blessing-detail-stage-btn {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-champagne);
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .blessing-detail-stage-btn:hover {
+      background: rgba(212, 175, 55, 0.28);
+      color: var(--gold-ivory);
+    }
+
+    .guestbook-list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 8px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-champagne);
+      text-align: left;
+    }
+
+    .guestbook-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+      max-height: 210px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .blessing-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--gold-ivory);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+
+    .blessing-item:hover,
+    .blessing-item.active {
+      border-color: var(--gold-champagne);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .blessing-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 11.5px;
+      color: var(--gold-champagne);
+    }
+
+    .blessing-item-time {
+      font-size: 10.5px;
+      color: var(--ink-soft);
+    }
+
+    .blessing-item-preview {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    #btn-close-guestbook {
+      width: 100%;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold-strong);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-ivory);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: background 0.22s ease, border-color 0.22s ease;
+    }
+
+    #btn-close-guestbook:hover {
+      background: rgba(212, 175, 55, 0.24);
+      border-color: var(--gold-ivory);
+    }
+
     /* Mobile Responsive Refinements */
     @media (max-width: 560px) {
       #poster-header {
@@ -1008,6 +1266,10 @@
         <span aria-hidden="true">✦</span>
         <span>開啟賀詞</span>
       </button>
+      <button id="btn-open-guestbook" class="dock-btn-primary" type="button">
+        <span aria-hidden="true">✉</span>
+        <span>給湯姆的祝福</span>
+      </button>
     </nav>
 
     <!-- Collapsible Frosted Black-Gold Greeting Letter -->
@@ -1038,6 +1300,41 @@
           <p class="sig-date">CHRISTMAS 2026 · NEW YEAR 2027</p>
         </div>
         <button id="btn-close-letter" type="button">收起信籤 · 繼續賞樹</button>
+      </article>
+    </div>
+
+    <!-- Blessings for Tom Guestbook Modal -->
+    <div id="guestbook-modal" role="dialog" aria-modal="true" aria-labelledby="guestbook-title" aria-hidden="true">
+      <article id="guestbook-card">
+        <p class="letter-season">BLESSINGS FOR TOM · 2026 — 2027</p>
+        <h2 class="letter-heading" id="guestbook-title">給湯姆的祝福</h2>
+        <div class="letter-rule" aria-hidden="true"></div>
+
+        <form id="guestbook-form" class="guestbook-form">
+          <input id="guestbook-name" class="guestbook-input" type="text" maxlength="24" placeholder="你的名字（選填，預設：匿名星友）" aria-label="你的名字" />
+          <textarea id="guestbook-input" class="guestbook-textarea" maxlength="100" required placeholder="寫下對湯姆的聖誕或新年祝福（100字內）…" aria-label="對湯姆的祝福留言"></textarea>
+          <div class="guestbook-form-footer">
+            <span id="guestbook-char-count" class="guestbook-char-count">0 / 100</span>
+            <button id="btn-submit-blessing" type="submit">✦ 送出祝福</button>
+          </div>
+        </form>
+
+        <div id="blessing-detail" class="blessing-detail" aria-live="polite">
+          <div class="blessing-detail-meta">
+            <span id="blessing-detail-author"></span>
+            <span id="blessing-detail-time"></span>
+          </div>
+          <p id="blessing-detail-text" class="blessing-detail-text"></p>
+          <button id="btn-show-on-stage" class="blessing-detail-stage-btn" type="button">✦ 在星空中展示這則祝福</button>
+        </div>
+
+        <div class="guestbook-list-header">
+          <span>祝福留言牆（點擊可閱讀全文）</span>
+          <span id="guestbook-total-count">0 則</span>
+        </div>
+        <div id="guestbook-list" class="guestbook-list" role="list"></div>
+
+        <button id="btn-close-guestbook" type="button">收起祝福牆 · 繼續賞樹</button>
       </article>
     </div>
   </main>
@@ -2287,7 +2584,21 @@
       const btnReplay        = document.getElementById('btn-replay');
       const btnOpenLetter    = document.getElementById('btn-open-letter');
       const letterModal      = document.getElementById('letter-modal');
-      const btnCloseLetter   = document.getElementById('btn-close-letter');
+      const btnCloseLetter      = document.getElementById('btn-close-letter');
+      const btnOpenGuestbook    = document.getElementById('btn-open-guestbook');
+      const guestbookModal      = document.getElementById('guestbook-modal');
+      const btnCloseGuestbook   = document.getElementById('btn-close-guestbook');
+      const guestbookForm       = document.getElementById('guestbook-form');
+      const guestbookName       = document.getElementById('guestbook-name');
+      const guestbookInput      = document.getElementById('guestbook-input');
+      const guestbookCharCount  = document.getElementById('guestbook-char-count');
+      const guestbookList       = document.getElementById('guestbook-list');
+      const guestbookTotalCount = document.getElementById('guestbook-total-count');
+      const blessingDetail      = document.getElementById('blessing-detail');
+      const blessingDetailAuthor = document.getElementById('blessing-detail-author');
+      const blessingDetailTime  = document.getElementById('blessing-detail-time');
+      const blessingDetailText  = document.getElementById('blessing-detail-text');
+      const btnShowOnStage      = document.getElementById('btn-show-on-stage');
 
       function updateAudioUI() {
         if (!audio.isMuted) {
@@ -2497,10 +2808,191 @@
       });
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          if (letterModal.classList.contains('open')) closeLetter();
+          if (guestbookModal.classList.contains('open')) closeGuestbook();
+          else if (letterModal.classList.contains('open')) closeLetter();
           else hideWishToast();
         }
       });
+
+      // Blessings for Tom Guestbook Controls
+      const BLESSINGS_STORAGE_KEY = 'tom_christmas_blessings_2026';
+      const DEFAULT_BLESSINGS = [
+        {
+          id: 'seed-1',
+          author: '冬夜星友',
+          text: '謝謝湯姆打造這麼美的聖誕音樂盒！願你聖誕平安喜樂，2027 年靈感滿滿、閃閃發光！',
+          time: '2026/12/24'
+        },
+        {
+          id: 'seed-2',
+          author: '星塵旅人',
+          text: 'Merry Christmas Tom! 願神的恩典與平安常伴你左右，新的一年一切順遂豐盛。',
+          time: '2026/12/25'
+        }
+      ];
+
+      let blessings = [];
+      let selectedBlessingId = null;
+
+      function loadBlessings() {
+        try {
+          const raw = localStorage.getItem(BLESSINGS_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              blessings = parsed;
+              return;
+            }
+          }
+        } catch (err) {
+          // Ignore storage read errors
+        }
+        blessings = DEFAULT_BLESSINGS.slice();
+      }
+
+      function saveBlessings() {
+        try {
+          localStorage.setItem(BLESSINGS_STORAGE_KEY, JSON.stringify(blessings));
+        } catch (err) {
+          // Ignore storage write errors
+        }
+      }
+
+      function formatBlessingDate(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        return `${y}/${m}/${day} ${hh}:${mm}`;
+      }
+
+      function selectBlessing(id) {
+        selectedBlessingId = id;
+        const item = blessings.find((b) => b.id === id);
+        if (!item) {
+          blessingDetail.classList.remove('visible');
+          return;
+        }
+        blessingDetailAuthor.textContent = `✦ 來自：${item.author}`;
+        blessingDetailTime.textContent = item.time;
+        blessingDetailText.textContent = item.text;
+        blessingDetail.classList.add('visible');
+
+        const buttons = guestbookList.querySelectorAll('.blessing-item');
+        buttons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.id === id);
+        });
+      }
+
+      function renderBlessings() {
+        guestbookList.innerHTML = '';
+        guestbookTotalCount.textContent = `${blessings.length} 則`;
+
+        blessings.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'blessing-item';
+          btn.dataset.id = item.id;
+          if (item.id === selectedBlessingId) btn.classList.add('active');
+
+          const top = document.createElement('div');
+          top.className = 'blessing-item-top';
+
+          const authorSpan = document.createElement('span');
+          authorSpan.textContent = `✦ ${item.author}`;
+
+          const timeSpan = document.createElement('span');
+          timeSpan.className = 'blessing-item-time';
+          timeSpan.textContent = item.time;
+
+          top.appendChild(authorSpan);
+          top.appendChild(timeSpan);
+
+          const preview = document.createElement('p');
+          preview.className = 'blessing-item-preview';
+          preview.textContent = item.text;
+
+          btn.appendChild(top);
+          btn.appendChild(preview);
+
+          btn.addEventListener('click', () => {
+            audio.enableOnInteraction();
+            audio.playWishChime(1);
+            selectBlessing(item.id);
+          });
+
+          guestbookList.appendChild(btn);
+        });
+      }
+
+      function openGuestbook() {
+        audio.enableOnInteraction();
+        guestbookModal.classList.add('open');
+        guestbookModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeGuestbook() {
+        guestbookModal.classList.remove('open');
+        guestbookModal.setAttribute('aria-hidden', 'true');
+      }
+
+      guestbookInput.addEventListener('input', () => {
+        const len = guestbookInput.value.length;
+        guestbookCharCount.textContent = `${len} / 100`;
+        guestbookCharCount.classList.toggle('limit', len >= 90);
+      });
+
+      guestbookForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = guestbookInput.value.trim().slice(0, 100);
+        if (!text) return;
+        const author = guestbookName.value.trim().slice(0, 24) || '匿名星友';
+        const newEntry = {
+          id: `msg-${Date.now()}`,
+          author,
+          text,
+          time: formatBlessingDate(new Date())
+        };
+        blessings.unshift(newEntry);
+        saveBlessings();
+        guestbookInput.value = '';
+        guestbookCharCount.textContent = '0 / 100';
+        guestbookCharCount.classList.remove('limit');
+        renderBlessings();
+        selectBlessing(newEntry.id);
+        audio.enableOnInteraction();
+        audio.playWishChime(2);
+        spawnFireworkBurst(0, 0.9, 0, 64, 0.72);
+      });
+
+      btnShowOnStage.addEventListener('click', () => {
+        const item = blessings.find((b) => b.id === selectedBlessingId);
+        if (!item) return;
+        closeGuestbook();
+        if (currentStage !== 'tree') {
+          setStage('tree', { duration: 1.5 });
+        }
+        spawnStarShower();
+        showWishToast(
+          `給湯姆的祝福 · ${item.author}`,
+          item.text,
+          `Blessing for Tom — ${item.time}`,
+          '帖撒羅尼迦前書 5:11 · 1 Thessalonians 5:11',
+          '「所以，你們該彼此勸慰，互相建立，正如你們素常所行的。」',
+          '“Therefore encourage one another and build each other up, just as in fact you are doing.”'
+        );
+      });
+
+      btnOpenGuestbook.addEventListener('click', openGuestbook);
+      btnCloseGuestbook.addEventListener('click', closeGuestbook);
+      guestbookModal.addEventListener('click', (e) => {
+        if (e.target === guestbookModal) closeGuestbook();
+      });
+
+      loadBlessings();
+      renderBlessings();
+      if (blessings.length > 0) selectBlessing(blessings[0].id);
 
       // Start Act 1: Stardust -> Gift Box coalesce
       ceremonyTimer = setTimeout(() => {
@@ -2590,7 +3082,7 @@
       });
 
       stageEl.addEventListener('wheel', (e) => {
-        if (letterModal.classList.contains('open')) return;
+        if (letterModal.classList.contains('open') || guestbookModal.classList.contains('open')) return;
         e.preventDefault();
         camera.targetDistance = clamp(camera.targetDistance + e.deltaY * 0.0032, 3.3, 9.5);
       }, { passive: false });
