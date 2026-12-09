@@ -1330,7 +1330,7 @@
 
         <div class="guestbook-list-header">
           <span>祝福留言牆（點擊可閱讀全文）</span>
-          <span id="guestbook-total-count">0 則</span>
+          <span><span id="guestbook-sync-status" style="opacity:0.78;margin-right:6px;"></span><span id="guestbook-total-count">0 則</span></span>
         </div>
         <div id="guestbook-list" class="guestbook-list" role="list"></div>
 
@@ -1339,6 +1339,8 @@
     </div>
   </main>
 
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script>
     (function () {
       'use strict';
@@ -2814,8 +2816,21 @@
         }
       });
 
-      // Blessings for Tom Guestbook Controls
+      // Blessings for Tom Guestbook Controls (Firebase Firestore + localStorage fallback)
+      // 填入您的 Firebase 專案設定即可啟用跨裝置即時同步留言
+      const FIREBASE_CONFIG = {
+        apiKey: '',
+        authDomain: '',
+        projectId: '',
+        storageBucket: '',
+        messagingSenderId: '',
+        appId: ''
+      };
+      const FIRESTORE_COLLECTION = 'tom_christmas_blessings_2026';
       const BLESSINGS_STORAGE_KEY = 'tom_christmas_blessings_2026';
+      const guestbookSyncStatus = document.getElementById('guestbook-sync-status');
+      const btnSubmitBlessing = document.getElementById('btn-submit-blessing');
+
       const DEFAULT_BLESSINGS = [
         {
           id: 'seed-1',
@@ -2833,8 +2848,15 @@
 
       let blessings = [];
       let selectedBlessingId = null;
+      let firestoreDb = null;
 
-      function loadBlessings() {
+      function setSyncStatus(label) {
+        if (guestbookSyncStatus) {
+          guestbookSyncStatus.textContent = label;
+        }
+      }
+
+      function loadLocalBlessings() {
         try {
           const raw = localStorage.getItem(BLESSINGS_STORAGE_KEY);
           if (raw) {
@@ -2850,7 +2872,7 @@
         blessings = DEFAULT_BLESSINGS.slice();
       }
 
-      function saveBlessings() {
+      function saveLocalBlessings() {
         try {
           localStorage.setItem(BLESSINGS_STORAGE_KEY, JSON.stringify(blessings));
         } catch (err) {
@@ -2926,6 +2948,76 @@
         });
       }
 
+      function initFirebaseGuestbook() {
+        const hasConfig = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+        if (!hasConfig || typeof window.firebase === 'undefined') {
+          setSyncStatus('本機暫存');
+          loadLocalBlessings();
+          renderBlessings();
+          if (blessings.length > 0) selectBlessing(blessings[0].id);
+          return;
+        }
+
+        try {
+          const app = window.firebase.apps && window.firebase.apps.length > 0
+            ? window.firebase.app()
+            : window.firebase.initializeApp(FIREBASE_CONFIG);
+          firestoreDb = window.firebase.firestore(app);
+          setSyncStatus('☁ 雲端連線中…');
+
+          firestoreDb
+            .collection(FIRESTORE_COLLECTION)
+            .orderBy('createdAt', 'desc')
+            .limit(100)
+            .onSnapshot(
+              (snapshot) => {
+                setSyncStatus('☁ 跨裝置同步');
+                const remoteItems = [];
+                snapshot.forEach((doc) => {
+                  const data = doc.data() || {};
+                  const text = typeof data.text === 'string' ? data.text.trim().slice(0, 100) : '';
+                  if (!text) return;
+                  const author = typeof data.author === 'string' && data.author.trim()
+                    ? data.author.trim().slice(0, 24)
+                    : '匿名星友';
+                  let timeStr = typeof data.time === 'string' ? data.time : '';
+                  if (!timeStr && data.createdAt && typeof data.createdAt.toDate === 'function') {
+                    timeStr = formatBlessingDate(data.createdAt.toDate());
+                  }
+                  remoteItems.push({
+                    id: doc.id,
+                    author,
+                    text,
+                    time: timeStr || '剛剛'
+                  });
+                });
+
+                blessings = remoteItems.length > 0 ? remoteItems : DEFAULT_BLESSINGS.slice();
+                saveLocalBlessings();
+                renderBlessings();
+                if (!selectedBlessingId || !blessings.some((b) => b.id === selectedBlessingId)) {
+                  if (blessings.length > 0) selectBlessing(blessings[0].id);
+                } else {
+                  selectBlessing(selectedBlessingId);
+                }
+              },
+              () => {
+                setSyncStatus('本機暫存');
+                firestoreDb = null;
+                loadLocalBlessings();
+                renderBlessings();
+                if (blessings.length > 0) selectBlessing(blessings[0].id);
+              }
+            );
+        } catch (err) {
+          setSyncStatus('本機暫存');
+          firestoreDb = null;
+          loadLocalBlessings();
+          renderBlessings();
+          if (blessings.length > 0) selectBlessing(blessings[0].id);
+        }
+      }
+
       function openGuestbook() {
         audio.enableOnInteraction();
         guestbookModal.classList.add('open');
@@ -2943,16 +3035,49 @@
         guestbookCharCount.classList.toggle('limit', len >= 90);
       });
 
-      guestbookForm.addEventListener('submit', (e) => {
+      guestbookForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const text = guestbookInput.value.trim().slice(0, 100);
         if (!text) return;
         const author = guestbookName.value.trim().slice(0, 24) || '匿名星友';
+        const timeStr = formatBlessingDate(new Date());
+
+        if (firestoreDb) {
+          btnSubmitBlessing.disabled = true;
+          btnSubmitBlessing.textContent = '送出中…';
+          try {
+            const docRef = await firestoreDb.collection(FIRESTORE_COLLECTION).add({
+              author,
+              text,
+              time: timeStr,
+              createdAt: window.firebase.firestore.FieldValue.serverTimestamp()
+            });
+            selectedBlessingId = docRef.id;
+            guestbookInput.value = '';
+            guestbookCharCount.textContent = '0 / 100';
+            guestbookCharCount.classList.remove('limit');
+            audio.enableOnInteraction();
+            audio.playWishChime(2);
+            spawnFireworkBurst(0, 0.9, 0, 64, 0.72);
+          } catch (err) {
+            setSyncStatus('寫入失敗，已暫存本機');
+            const fallbackEntry = { id: `msg-${Date.now()}`, author, text, time: timeStr };
+            blessings.unshift(fallbackEntry);
+            saveLocalBlessings();
+            renderBlessings();
+            selectBlessing(fallbackEntry.id);
+          } finally {
+            btnSubmitBlessing.disabled = false;
+            btnSubmitBlessing.textContent = '✦ 送出祝福';
+          }
+          return;
+        }
+
         const newEntry = {
           id: `msg-${Date.now()}`,
           author,
           text,
-          time: formatBlessingDate(new Date())
+          time: timeStr
         };
         blessings.unshift(newEntry);
         saveBlessings();
@@ -2990,9 +3115,7 @@
         if (e.target === guestbookModal) closeGuestbook();
       });
 
-      loadBlessings();
-      renderBlessings();
-      if (blessings.length > 0) selectBlessing(blessings[0].id);
+      initFirebaseGuestbook();
 
       // Start Act 1: Stardust -> Gift Box coalesce
       ceremonyTimer = setTimeout(() => {
